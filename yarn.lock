@@ -2842,6 +2842,46 @@
     enabled "2.0.x"
     kuler "^2.0.0"
 
+"@databend-driver/lib-darwin-arm64@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-arm64/-/lib-darwin-arm64-0.25.4.tgz#d489cb1b7f38765acc28bc0932b850b03c50ad3f"
+  integrity sha512-w1/3IZyzP7uUX5w/hWcMK+3UhB7VZ+z2nq24x8UbONsJ7L30fTzH3JKji9ygdFUZK6K8gz9tZc7l7R25DUS4zA==
+
+"@databend-driver/lib-darwin-x64@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-x64/-/lib-darwin-x64-0.25.4.tgz#7357b89b5e989621db417e24e251374345361b36"
+  integrity sha512-NYPw4t1o/5faGQUyatfYzagjNJuqQcRXoZhyr/d/kGzbnPx3V92tt+YytJuiIMMDidke0t9NEFkj1QSGpTc4tw==
+
+"@databend-driver/lib-linux-arm64-gnu@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-gnu/-/lib-linux-arm64-gnu-0.25.4.tgz#4924ba147b3b7be8890011d064f42fc9f9c02550"
+  integrity sha512-U3zs2aWrFi6pfU6ZjkF6FxxGCxt3Nk9c8nHYwfGtgE4U7MxXXnTWHgrzMRCWTrP1DRdkqM/lfX51rtvJHciAyA==
+
+"@databend-driver/lib-linux-arm64-musl@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-musl/-/lib-linux-arm64-musl-0.25.4.tgz#b463268721d7d755836cc062499e640786a68145"
+  integrity sha512-g6YrIifo5s5Aizn+JlNWlbog/ZKDgR7YABrpRfNl51uOUc/8W28R4DKbFSR7+beHQ1uo7z0GL5Rc/kMh+hSszw==
+
+"@databend-driver/lib-linux-x64-gnu@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-gnu/-/lib-linux-x64-gnu-0.25.4.tgz#855a5b2aecdf7e263b9d1ffacc1a6170c2c0c213"
+  integrity sha512-i/pS/k6yo7f0iOeHkXqC6ue3+1ZWWCWmNTOlRIm2yQ+kmoHtDg1i5X2sd4+LDW6X3Q8YmOdXeC+lnIVOvpEjnQ==
+
+"@databend-driver/lib-linux-x64-musl@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-musl/-/lib-linux-x64-musl-0.25.4.tgz#fb44fd3feffb0dca7db20a107354c6c2173e2c21"
+  integrity sha512-yk6cSFLtoBjGHMEjMVs9+Y55YdM4cVMNLazX+B3HKckEBOdSmfxtXM0P1glEtwvsE7QufU3zHf5tifRj9mEq1Q==
+
+"@databend-driver/lib-win32-arm64-msvc@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-arm64-msvc/-/lib-win32-arm64-msvc-0.25.4.tgz#17271480c482cdebc73233601c9ace95099f7aa7"
+  integrity sha512-I+Xh5SdvX0OZP8IEq3hGxtPSrsLcQAqlLzYrKqhrFDsVqGuxvoZRRfdPc4CPL3pc4bFNakvsrsLHwR4AVHcK1w==
+
+"@databend-driver/lib-win32-x64-msvc@0.25.4":
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-x64-msvc/-/lib-win32-x64-msvc-0.25.4.tgz#59738ade80f1e924e5303e1b9807a5a113105489"
+  integrity sha512-VoDFTaHjzpXM0EASYmuFN/BIZbCFMKaNtPdY1m4a0Mwh8maoNgVylQVTn84yCaGLcBlgn1/xAgXqBGXUb60sbQ==
+
 "@discoveryjs/json-ext@0.6.1":
   version "0.6.1"
   resolved "https://registry.yarnpkg.com/@discoveryjs/json-ext/-/json-ext-0.6.1.tgz#593da7a17a31a72a874e313677183334a49b01c9"
@@ -12150,6 +12190,20 @@ data-view-byte-offset@^1.0.0:
     call-bind "^1.0.6"
     es-errors "^1.3.0"
     is-data-view "^1.0.1"
+
+databend-driver@0.25.4:
+  version "0.25.4"
+  resolved "https://registry.yarnpkg.com/databend-driver/-/databend-driver-0.25.4.tgz#e958b5b2b87bda278de7e2d080b3b999d7f82aa4"
+  integrity sha512-FQTNxOt5WS76p78ev94zJCUaHsdSiBRhVy9FrHNfwlI3XL6SJL2V9OblPRP9H3gtdtDV2eXM9FY3umkCy+aQ/A==
+  optionalDependencies:
+    "@databend-driver/lib-darwin-arm64" "0.25.4"
+    "@databend-driver/lib-darwin-x64" "0.25.4"
+    "@databend-driver/lib-linux-arm64-gnu" "0.25.4"
+    "@databend-driver/lib-linux-arm64-musl" "0.25.4"
+    "@databend-driver/lib-linux-x64-gnu" "0.25.4"
+    "@databend-driver/lib-linux-x64-musl" "0.25.4"
+    "@databend-driver/lib-win32-arm64-msvc" "0.25.4"
+    "@databend-driver/lib-win32-x64-msvc" "0.25.4"
 
 date-fns@2.x, date-fns@^2.16.1:
   version "2.30.0"

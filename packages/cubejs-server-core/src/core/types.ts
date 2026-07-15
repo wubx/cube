@@ -105,6 +105,7 @@ export type DatabaseType =
   | 'athena'
   | 'bigquery'
   | 'clickhouse'
+  | 'databend'
   | 'crate'
   | 'druid'
   | 'jdbc'

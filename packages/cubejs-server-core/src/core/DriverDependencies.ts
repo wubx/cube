@@ -11,6 +11,7 @@ const DriverDependencies: Record<DatabaseType, string> = {
   bigquery: '@cubejs-backend/bigquery-driver',
   redshift: '@cubejs-backend/redshift-driver',
   clickhouse: '@cubejs-backend/clickhouse-driver',
+  databend: '@cubejs-backend/databend-driver',
   crate: '@cubejs-backend/crate-driver',
   firebolt: '@cubejs-backend/firebolt-driver',
   hive: '@cubejs-backend/hive-driver',

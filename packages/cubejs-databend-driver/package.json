@@ -1,0 +1,49 @@
+{
+  "name": "@cubejs-backend/databend-driver",
+  "description": "Cube.js Databend database driver",
+  "author": "Cube Dev, Inc.",
+  "version": "1.7.2",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cube-js/cube.git",
+    "directory": "packages/cubejs-databend-driver"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "files": [
+    "dist/src",
+    "index.js"
+  ],
+  "main": "index.js",
+  "typings": "dist/src/index.d.ts",
+  "scripts": {
+    "build": "rm -rf dist && npm run tsc",
+    "tsc": "tsc",
+    "watch": "tsc -w",
+    "lint": "eslint src/* test/* test/integration/* --ext .ts",
+    "lint:fix": "eslint --fix src/* test/* test/integration/* --ext .ts",
+    "test": "jest dist/test/DatabendDriver.test.js",
+    "integration": "jest dist/test/integration"
+  },
+  "dependencies": {
+    "@cubejs-backend/base-driver": "1.7.2",
+    "@cubejs-backend/schema-compiler": "1.7.2",
+    "@cubejs-backend/shared": "1.7.2",
+    "databend-driver": "0.25.4",
+    "sqlstring": "^2.3.3"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@cubejs-backend/linter": "1.7.2",
+    "@types/jest": "^29",
+    "jest": "^29",
+    "typescript": "~5.2.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "eslintConfig": {
+    "extends": "../cubejs-linter"
+  }
+}
