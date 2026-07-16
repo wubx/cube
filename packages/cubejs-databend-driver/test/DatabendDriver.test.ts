@@ -1,10 +1,32 @@
 import { DatabendDriver } from '../src/DatabendDriver';
+import { DatabendQuery } from '../src/DatabendQuery';
 
 const mockGetConnection = jest.fn();
 
 jest.mock('databend-driver', () => ({
   Client: jest.fn().mockImplementation(() => ({ getConn: mockGetConnection })),
 }));
+
+describe('DatabendQuery dialect', () => {
+  const query = Object.create(DatabendQuery.prototype) as DatabendQuery;
+  Object.defineProperty(query, 'timezone', { value: 'UTC' });
+
+  it('uses documented Databend date and time functions', () => {
+    expect(query.nowTimestampSql()).toBe('NOW()');
+    expect(query.unixTimestampSql()).toBe('TO_UNIX_TIMESTAMP(NOW())');
+    expect(query.convertTz('created_at')).toBe("CONVERT_TIMEZONE('UTC', created_at)");
+    expect(query.timeGroupedColumn('month', 'created_at')).toBe('DATE_TRUNC(MONTH, created_at)');
+    expect(query.timeStampCast('?')).toBe('TO_TIMESTAMP(?)');
+  });
+
+  it('registers documented Databend SQL templates', () => {
+    const templates = query.sqlTemplates();
+    expect(templates.functions.DATETRUNC).toBe('DATE_TRUNC({{ args_concat }})');
+    expect(templates.functions.NOW).toBe('NOW()');
+    expect(templates.functions.CHARACTERLENGTH).toBe('LENGTH({{ args[0] }})');
+    expect(templates.expressions.timestamp_literal).toBe("TO_TIMESTAMP('{{ value }}')");
+  });
+});
 
 describe('DatabendDriver', () => {
   beforeEach(() => {
@@ -51,6 +73,22 @@ describe('DatabendDriver', () => {
     expect(close).not.toHaveBeenCalled();
     await driver.release();
     expect(close).toHaveBeenCalledTimes(1);
+  });
+
+  it('hydrates cross-realm date-like values', async () => {
+    const timestamp = {
+      toISOString: () => '2024-02-01T00:00:00.000Z',
+    };
+    mockGetConnection.mockResolvedValue({
+      queryAll: jest.fn().mockResolvedValue([{
+        data: () => ({ timestamp }),
+      }]),
+    });
+
+    const driver = new DatabendDriver({ url: 'databend://root:@localhost:8000/default?sslmode=disable' });
+    await expect(driver.query('SELECT NOW()', [])).resolves.toEqual([{
+      timestamp: '2024-02-01T00:00:00.000Z',
+    }]);
   });
 
   it('retries connection initialization after a failure', async () => {

@@ -29,6 +29,29 @@ describeDatabend('DatabendDriver integration', () => {
     });
   });
 
+  it('supports the documented Databend dialect functions used by Cube', async () => {
+    await withDriver(async (driver) => {
+      await expect(driver.query(
+        `SELECT
+           TO_UNIX_TIMESTAMP(NOW()) > 0 AS unix_timestamp_valid,
+           DATE_TRUNC(MONTH, TO_TIMESTAMP(?)) AS month_start,
+           DATE_DIFF(DAY, TO_TIMESTAMP(?), TO_TIMESTAMP(?)) AS elapsed_days,
+           CONVERT_TIMEZONE('UTC', TO_TIMESTAMP(?)) AS utc_timestamp`,
+        [
+          '2024-02-15 12:30:00',
+          '2024-01-01 00:00:00',
+          '2024-01-03 00:00:00',
+          '2024-01-01 00:00:00',
+        ],
+      )).resolves.toEqual([{
+        unix_timestamp_valid: true,
+        month_start: '2024-02-01T00:00:00.000Z',
+        elapsed_days: '2',
+        utc_timestamp: '2024-01-01T00:00:00.000Z',
+      }]);
+    });
+  });
+
   it('recovers after a failed query', async () => {
     await withDriver(async (driver) => {
       await expect(driver.query('SELECT * FROM cube_databend_missing_table', []))

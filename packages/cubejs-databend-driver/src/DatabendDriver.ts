@@ -63,8 +63,13 @@ function hydrateValue(value: unknown): unknown {
   if (typeof value === 'number' || typeof value === 'bigint') {
     return value.toString();
   }
-  if (value instanceof Date) {
-    return value.toISOString();
+  if (
+    value instanceof Date ||
+    (value !== null &&
+      typeof value === 'object' &&
+      typeof (value as { toISOString?: unknown }).toISOString === 'function')
+  ) {
+    return (value as Date).toISOString();
   }
   return value;
 }
