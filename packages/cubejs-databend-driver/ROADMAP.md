@@ -21,6 +21,7 @@ and customer demo UI work belong in the separate
 - [x] Execute basic and parameterized queries
 - [x] Implement basic schema introspection
 - [x] Implement initial Databend SQL dialect
+- [x] Omit redundant `CONVERT_TIMEZONE` for UTC queries
 - [x] Verify against `tpch_100`
 - [x] Add initial unit tests
 

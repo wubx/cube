@@ -9,14 +9,22 @@ jest.mock('databend-driver', () => ({
 
 describe('DatabendQuery dialect', () => {
   const query = Object.create(DatabendQuery.prototype) as DatabendQuery;
-  Object.defineProperty(query, 'timezone', { value: 'UTC' });
+  Object.defineProperty(query, 'timezone', { value: 'UTC', configurable: true });
 
   it('uses documented Databend date and time functions', () => {
     expect(query.nowTimestampSql()).toBe('NOW()');
     expect(query.unixTimestampSql()).toBe('TO_UNIX_TIMESTAMP(NOW())');
-    expect(query.convertTz('created_at')).toBe('CONVERT_TIMEZONE(\'UTC\', created_at)');
+    expect(query.convertTz('created_at')).toBe('created_at');
     expect(query.timeGroupedColumn('month', 'created_at')).toBe('DATE_TRUNC(MONTH, created_at)');
     expect(query.timeStampCast('?')).toBe('TO_TIMESTAMP(?)');
+  });
+
+  it('converts non-UTC query timezones', () => {
+    Object.defineProperty(query, 'timezone', { value: 'Asia/Shanghai' });
+    expect(query.convertTz('created_at')).toBe(
+      'CONVERT_TIMEZONE(\'Asia/Shanghai\', created_at)'
+    );
+    Object.defineProperty(query, 'timezone', { value: 'UTC' });
   });
 
   it('registers documented Databend SQL templates', () => {

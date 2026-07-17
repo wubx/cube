@@ -18,6 +18,9 @@ export class DatabendQuery extends BaseQuery {
   }
 
   public convertTz(field: string) {
+    if (this.timezone.toUpperCase() === 'UTC') {
+      return field;
+    }
     return `CONVERT_TIMEZONE('${this.timezone}', ${field})`;
   }
 
