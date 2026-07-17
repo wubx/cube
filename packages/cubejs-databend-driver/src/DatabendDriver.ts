@@ -12,7 +12,6 @@ import {
 } from '@cubejs-backend/base-driver';
 import { assertDataSource, getEnv } from '@cubejs-backend/shared';
 import { Client, Connection, Field, Row } from 'databend-driver';
-import sqlstring from 'sqlstring';
 
 import { DatabendQuery } from './DatabendQuery';
 
@@ -142,12 +141,7 @@ export class DatabendDriver extends BaseDriver implements DriverInterface {
   }
 
   protected async closeConnection(connection: Connection): Promise<void> {
-    // Connection.close() is available in current databend-driver releases but
-    // was not exposed by 0.25.4. Keep this guard until the upstream package can
-    // be upgraded without breaking Cube's Yarn 1 installation.
-    if ('close' in connection && typeof (connection as any).close === 'function') {
-      await (connection as any).close();
-    }
+    await connection.close();
   }
 
   protected async getConnection(): Promise<Connection> {
@@ -184,7 +178,10 @@ export class DatabendDriver extends BaseDriver implements DriverInterface {
     _options?: QueryOptions,
   ): Promise<R[]> {
     return this.withConnection(async (connection) => {
-      const rows = await connection.queryAll(sqlstring.format(query, values));
+      const rows = await connection.queryAll(
+        query,
+        values as Parameters<Connection['queryAll']>[1],
+      );
       return rows.map(row => hydrateRow(row.data()) as R);
     });
   }
@@ -197,7 +194,10 @@ export class DatabendDriver extends BaseDriver implements DriverInterface {
     const connection = await this.getConnection();
     let iterator;
     try {
-      iterator = await connection.queryIter(sqlstring.format(query, values));
+      iterator = await connection.queryIter(
+        query,
+        values as Parameters<Connection['queryIter']>[1],
+      );
     } catch (error) {
       this.connectionPromise = null;
       await this.closeConnection(connection);
@@ -224,7 +224,10 @@ export class DatabendDriver extends BaseDriver implements DriverInterface {
     _options: DownloadQueryResultsOptions,
   ): Promise<DownloadQueryResultsResult> {
     return this.withConnection(async (connection) => {
-      const iterator = await connection.queryIter(sqlstring.format(query, values));
+      const iterator = await connection.queryIter(
+        query,
+        values as Parameters<Connection['queryIter']>[1],
+      );
       const types = iterator.schema().fields().map(field => this.fieldToColumnType(field));
       const rows: Record<string, unknown>[] = [];
       for (;;) {

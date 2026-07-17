@@ -30,8 +30,7 @@
     "@cubejs-backend/base-driver": "1.7.2",
     "@cubejs-backend/schema-compiler": "1.7.2",
     "@cubejs-backend/shared": "1.7.2",
-    "databend-driver": "0.25.4",
-    "sqlstring": "^2.3.3"
+    "databend-driver": "0.34.2"
   },
   "license": "Apache-2.0",
   "devDependencies": {

@@ -2842,45 +2842,45 @@
     enabled "2.0.x"
     kuler "^2.0.0"
 
-"@databend-driver/lib-darwin-arm64@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-arm64/-/lib-darwin-arm64-0.25.4.tgz#d489cb1b7f38765acc28bc0932b850b03c50ad3f"
-  integrity sha512-w1/3IZyzP7uUX5w/hWcMK+3UhB7VZ+z2nq24x8UbONsJ7L30fTzH3JKji9ygdFUZK6K8gz9tZc7l7R25DUS4zA==
+"@databend-driver/lib-darwin-arm64@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-arm64/-/lib-darwin-arm64-0.34.2.tgz#02acc90775e564143be4539885d66328777310c8"
+  integrity sha512-RFiprqcryKwO9EWc8pf2hhW116zTaW1mbuRfmdAjd3kkPngG3lbRt/x3YSngf+r2v3vOarnxTVMir6+DGfh8bQ==
 
-"@databend-driver/lib-darwin-x64@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-x64/-/lib-darwin-x64-0.25.4.tgz#7357b89b5e989621db417e24e251374345361b36"
-  integrity sha512-NYPw4t1o/5faGQUyatfYzagjNJuqQcRXoZhyr/d/kGzbnPx3V92tt+YytJuiIMMDidke0t9NEFkj1QSGpTc4tw==
+"@databend-driver/lib-darwin-x64@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-darwin-x64/-/lib-darwin-x64-0.34.2.tgz#61562c8449a91316da8ee3886c46880b98fd88ba"
+  integrity sha512-0WmDo17v/bop6V6CSo/gI+xrEW/PfdB6lT4pm0JhSMbwATK16yUBTRM6aMcmYsvxfBonMraqd8iEK2iydGQJBw==
 
-"@databend-driver/lib-linux-arm64-gnu@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-gnu/-/lib-linux-arm64-gnu-0.25.4.tgz#4924ba147b3b7be8890011d064f42fc9f9c02550"
-  integrity sha512-U3zs2aWrFi6pfU6ZjkF6FxxGCxt3Nk9c8nHYwfGtgE4U7MxXXnTWHgrzMRCWTrP1DRdkqM/lfX51rtvJHciAyA==
+"@databend-driver/lib-linux-arm64-gnu@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-gnu/-/lib-linux-arm64-gnu-0.34.2.tgz#456b2acd239c56d0eb9552c6e6a218d82e302e2f"
+  integrity sha512-rrtsyI8KPsc3UDBaKbmdzLhfOeyZBGCIENq2IvpOiFQAFrlI180/BYOh+BLsuvw+rQ+yb5c0/jy/t/HZRnGcDw==
 
-"@databend-driver/lib-linux-arm64-musl@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-musl/-/lib-linux-arm64-musl-0.25.4.tgz#b463268721d7d755836cc062499e640786a68145"
-  integrity sha512-g6YrIifo5s5Aizn+JlNWlbog/ZKDgR7YABrpRfNl51uOUc/8W28R4DKbFSR7+beHQ1uo7z0GL5Rc/kMh+hSszw==
+"@databend-driver/lib-linux-arm64-musl@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-arm64-musl/-/lib-linux-arm64-musl-0.34.2.tgz#24ca83eb7f2ab26f414cbe4d3713e53ba537fa88"
+  integrity sha512-fpORrv9r4SXRThW78UapmxLLOoKZhqJcyXzJ9ll447gvQ4EBm5PDbXRen1jgOHRw7B+hgN4uNaKSeRNHJe66Yg==
 
-"@databend-driver/lib-linux-x64-gnu@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-gnu/-/lib-linux-x64-gnu-0.25.4.tgz#855a5b2aecdf7e263b9d1ffacc1a6170c2c0c213"
-  integrity sha512-i/pS/k6yo7f0iOeHkXqC6ue3+1ZWWCWmNTOlRIm2yQ+kmoHtDg1i5X2sd4+LDW6X3Q8YmOdXeC+lnIVOvpEjnQ==
+"@databend-driver/lib-linux-x64-gnu@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-gnu/-/lib-linux-x64-gnu-0.34.2.tgz#8022045d8d1fdee6c8c1523abe8ec97ce7be623f"
+  integrity sha512-eCCWB34aPVOVxtqD9Fu3cxsh+sfMPYDM9PpYm+DB1xszFnBBZ6RAwZgY6aOylsNhWdoyF8DBa0MVCK9ky+ByeA==
 
-"@databend-driver/lib-linux-x64-musl@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-musl/-/lib-linux-x64-musl-0.25.4.tgz#fb44fd3feffb0dca7db20a107354c6c2173e2c21"
-  integrity sha512-yk6cSFLtoBjGHMEjMVs9+Y55YdM4cVMNLazX+B3HKckEBOdSmfxtXM0P1glEtwvsE7QufU3zHf5tifRj9mEq1Q==
+"@databend-driver/lib-linux-x64-musl@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-linux-x64-musl/-/lib-linux-x64-musl-0.34.2.tgz#5f7629151c9f6d1d4c17106ee4f5f8eff1fdace2"
+  integrity sha512-PngmwHbMlsklUOv0nRuv1PSCCkn1xQIMLswv/LlQuR9MQuu+v+1lqy25jRk5ydZV1OYsiTIswttfejH8hkRH8Q==
 
-"@databend-driver/lib-win32-arm64-msvc@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-arm64-msvc/-/lib-win32-arm64-msvc-0.25.4.tgz#17271480c482cdebc73233601c9ace95099f7aa7"
-  integrity sha512-I+Xh5SdvX0OZP8IEq3hGxtPSrsLcQAqlLzYrKqhrFDsVqGuxvoZRRfdPc4CPL3pc4bFNakvsrsLHwR4AVHcK1w==
+"@databend-driver/lib-win32-arm64-msvc@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-arm64-msvc/-/lib-win32-arm64-msvc-0.34.2.tgz#3e0658b2e87c83cf0f48b8a117c3c0e2fd31ddbd"
+  integrity sha512-U0pgBH6Ts1c4PXPSH3XJiKJUdZzdjYO/uGOIGTr4qU49vh7nUs51OC26r0Hhc6SEw7miKBR7snxx7RSkCc5OwA==
 
-"@databend-driver/lib-win32-x64-msvc@0.25.4":
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-x64-msvc/-/lib-win32-x64-msvc-0.25.4.tgz#59738ade80f1e924e5303e1b9807a5a113105489"
-  integrity sha512-VoDFTaHjzpXM0EASYmuFN/BIZbCFMKaNtPdY1m4a0Mwh8maoNgVylQVTn84yCaGLcBlgn1/xAgXqBGXUb60sbQ==
+"@databend-driver/lib-win32-x64-msvc@0.34.2":
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/@databend-driver/lib-win32-x64-msvc/-/lib-win32-x64-msvc-0.34.2.tgz#6c2a3d06c47372d49c4520f8388c2e21a10a59db"
+  integrity sha512-tri+F8SLqsGtyuo04dzXijiGu/2shq6+dTy0BHqbE1TyA2YBKwFLB+Ed0oEY9OXaFsBuq9HRziWL3e/J8EBJKA==
 
 "@discoveryjs/json-ext@0.6.1":
   version "0.6.1"
@@ -12191,19 +12191,19 @@ data-view-byte-offset@^1.0.0:
     es-errors "^1.3.0"
     is-data-view "^1.0.1"
 
-databend-driver@0.25.4:
-  version "0.25.4"
-  resolved "https://registry.yarnpkg.com/databend-driver/-/databend-driver-0.25.4.tgz#e958b5b2b87bda278de7e2d080b3b999d7f82aa4"
-  integrity sha512-FQTNxOt5WS76p78ev94zJCUaHsdSiBRhVy9FrHNfwlI3XL6SJL2V9OblPRP9H3gtdtDV2eXM9FY3umkCy+aQ/A==
+databend-driver@0.34.2:
+  version "0.34.2"
+  resolved "https://registry.yarnpkg.com/databend-driver/-/databend-driver-0.34.2.tgz#aca29765c155c2d2ce0b2e8b222a1e92a28ba9de"
+  integrity sha512-o9tzGoo9PJ9m1b3TlRMCvN3fmaT0DRBBliT5zxfj6e6TFYemM909bGKgdQEMop5W72nEZp5JpKWNq3QXGsHIpQ==
   optionalDependencies:
-    "@databend-driver/lib-darwin-arm64" "0.25.4"
-    "@databend-driver/lib-darwin-x64" "0.25.4"
-    "@databend-driver/lib-linux-arm64-gnu" "0.25.4"
-    "@databend-driver/lib-linux-arm64-musl" "0.25.4"
-    "@databend-driver/lib-linux-x64-gnu" "0.25.4"
-    "@databend-driver/lib-linux-x64-musl" "0.25.4"
-    "@databend-driver/lib-win32-arm64-msvc" "0.25.4"
-    "@databend-driver/lib-win32-x64-msvc" "0.25.4"
+    "@databend-driver/lib-darwin-arm64" "0.34.2"
+    "@databend-driver/lib-darwin-x64" "0.34.2"
+    "@databend-driver/lib-linux-arm64-gnu" "0.34.2"
+    "@databend-driver/lib-linux-arm64-musl" "0.34.2"
+    "@databend-driver/lib-linux-x64-gnu" "0.34.2"
+    "@databend-driver/lib-linux-x64-musl" "0.34.2"
+    "@databend-driver/lib-win32-arm64-msvc" "0.34.2"
+    "@databend-driver/lib-win32-x64-msvc" "0.34.2"
 
 date-fns@2.x, date-fns@^2.16.1:
   version "2.30.0"
@@ -22944,16 +22944,7 @@ string-length@^4.0.1:
     char-regex "^1.0.2"
     strip-ansi "^6.0.0"
 
-"string-width-cjs@npm:string-width@^4.2.0":
-  version "4.2.3"
-  resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
-  integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
-  dependencies:
-    emoji-regex "^8.0.0"
-    is-fullwidth-code-point "^3.0.0"
-    strip-ansi "^6.0.1"
-
-"string-width@^1.0.2 || 2 || 3 || 4", string-width@^4.0.0, string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
+"string-width-cjs@npm:string-width@^4.2.0", "string-width@^1.0.2 || 2 || 3 || 4", string-width@^4.0.0, string-width@^4.1.0, string-width@^4.2.0, string-width@^4.2.3:
   version "4.2.3"
   resolved "https://registry.yarnpkg.com/string-width/-/string-width-4.2.3.tgz#269c7117d27b05ad2e536830a8ec895ef9c6d010"
   integrity sha512-wKyQRQpjJ0sIp62ErSZdGsjMJWsap5oRNihHhu6G7JVO/9jIB6UyevL+tXuOqrng8j/cxKTWyWUwvSTriiZz/g==
@@ -23036,7 +23027,7 @@ string_decoder@~1.1.1:
   dependencies:
     safe-buffer "~5.1.0"
 
-"strip-ansi-cjs@npm:strip-ansi@^6.0.1":
+"strip-ansi-cjs@npm:strip-ansi@^6.0.1", strip-ansi@^6.0.0, strip-ansi@^6.0.1:
   version "6.0.1"
   resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
   integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
@@ -23056,13 +23047,6 @@ strip-ansi@^5.2.0:
   integrity sha512-DuRs1gKbBqsMKIZlrffwlug8MHkcnpjs5VPmL1PAh+mA30U0DTotfDZ0d2UUsXpPmPmMMJ6W773MaA3J+lbiWA==
   dependencies:
     ansi-regex "^4.1.0"
-
-strip-ansi@^6.0.0, strip-ansi@^6.0.1:
-  version "6.0.1"
-  resolved "https://registry.yarnpkg.com/strip-ansi/-/strip-ansi-6.0.1.tgz#9e26c63d30f53443e9489495b2105d37b67a85d9"
-  integrity sha512-Y38VPSHcqkFrCpFnQ9vuSXmquuv5oXOKpGeT6aGrr3o3Gc9AlVa6JBfUSOCnbxGGZF+/0ooI7KrPuUSztUdU5A==
-  dependencies:
-    ansi-regex "^5.0.1"
 
 strip-ansi@^7.0.1, strip-ansi@^7.1.0:
   version "7.1.0"
@@ -24931,7 +24915,7 @@ workerpool@^9.2.0:
   resolved "https://registry.yarnpkg.com/workerpool/-/workerpool-9.2.0.tgz#f74427cbb61234708332ed8ab9cbf56dcb1c4371"
   integrity sha512-PKZqBOCo6CYkVOwAxWxQaSF2Fvb5Iv2fCeTP7buyWI2GiynWr46NcXSgK/idoV6e60dgCBfgYc+Un3HMvmqP8w==
 
-"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0":
+"wrap-ansi-cjs@npm:wrap-ansi@^7.0.0", wrap-ansi@^7.0.0:
   version "7.0.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
   integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
@@ -24944,15 +24928,6 @@ wrap-ansi@^6.2.0:
   version "6.2.0"
   resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-6.2.0.tgz#e9393ba07102e6c91a3b221478f0257cd2856e53"
   integrity sha512-r6lPcBGxZXlIcymEu7InxDMhdW0KDxpLgoFLcguasxCaJ/SOIZwINatK9KY/tf+ZrlywOKU0UDj3ATXUBfxJXA==
-  dependencies:
-    ansi-styles "^4.0.0"
-    string-width "^4.1.0"
-    strip-ansi "^6.0.0"
-
-wrap-ansi@^7.0.0:
-  version "7.0.0"
-  resolved "https://registry.yarnpkg.com/wrap-ansi/-/wrap-ansi-7.0.0.tgz#67e145cff510a6a6984bdf1152911d69d2eb9e43"
-  integrity sha512-YVGIj2kamLSTxw6NsZjoBxfSwsn0ycdesmc4p+Q21c5zPuZ1pl+NfxVdxPtdHvmNVOQ6XSYG4AUtyt/Fi7D16Q==
   dependencies:
     ansi-styles "^4.0.0"
     string-width "^4.1.0"

@@ -14,7 +14,7 @@ describe('DatabendQuery dialect', () => {
   it('uses documented Databend date and time functions', () => {
     expect(query.nowTimestampSql()).toBe('NOW()');
     expect(query.unixTimestampSql()).toBe('TO_UNIX_TIMESTAMP(NOW())');
-    expect(query.convertTz('created_at')).toBe("CONVERT_TIMEZONE('UTC', created_at)");
+    expect(query.convertTz('created_at')).toBe('CONVERT_TIMEZONE(\'UTC\', created_at)');
     expect(query.timeGroupedColumn('month', 'created_at')).toBe('DATE_TRUNC(MONTH, created_at)');
     expect(query.timeStampCast('?')).toBe('TO_TIMESTAMP(?)');
   });
@@ -24,7 +24,7 @@ describe('DatabendQuery dialect', () => {
     expect(templates.functions.DATETRUNC).toBe('DATE_TRUNC({{ args_concat }})');
     expect(templates.functions.NOW).toBe('NOW()');
     expect(templates.functions.CHARACTERLENGTH).toBe('LENGTH({{ args[0] }})');
-    expect(templates.expressions.timestamp_literal).toBe("TO_TIMESTAMP('{{ value }}')");
+    expect(templates.expressions.timestamp_literal).toBe('TO_TIMESTAMP(\'{{ value }}\')');
   });
 });
 
@@ -123,7 +123,7 @@ describe('DatabendDriver', () => {
 
     expect(firstClose).toHaveBeenCalledTimes(1);
     expect(mockGetConnection).toHaveBeenCalledTimes(2);
-    expect(secondQuery).toHaveBeenCalledWith('SELECT 1');
+    expect(secondQuery).toHaveBeenCalledWith('SELECT 1', []);
   });
 
   it('discards a connection when stream initialization fails', async () => {

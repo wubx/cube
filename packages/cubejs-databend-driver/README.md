@@ -1,6 +1,6 @@
 # Cube Databend Driver
 
-Native Databend driver for Cube, backed by the official `databend-driver` Node.js package.
+Native Databend driver for Cube, backed by the official `databend-driver` Node.js package (`0.34.2`).
 The SQL dialect follows Databend's machine-readable documentation index at
 [`https://docs.databend.com/llms.txt`](https://docs.databend.com/llms.txt), in
 particular the [SQL reference](https://docs.databend.com/llms/sql.txt) and
@@ -20,6 +20,9 @@ DATE_DIFF(DAY, start_timestamp, end_timestamp)
 These forms are covered by unit tests and the opt-in real-Databend integration
 suite. Review the upstream `llms.txt` indexes when adding more SQL features
 rather than inheriting syntax from MySQL or another Cube adapter.
+
+The driver passes Cube bind values to the native SDK parameter API and closes
+its shared native connection through `Connection.close()` during `release()`.
 
 ## Configuration
 

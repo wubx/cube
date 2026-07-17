@@ -11,7 +11,7 @@
 
 This branch is limited to the `Cube ↔ Databend` integration. AI, ChatBI, MCP,
 and customer demo UI work belong in the separate
-`wubx/databend-semantic-sql-demo` repository.
+`wubx/databend-semantic-query-lab` repository.
 
 ## Completed
 
@@ -26,10 +26,10 @@ and customer demo UI work belong in the separate
 
 ## P0 — Driver Stability
 
-- [ ] Upgrade to a current `databend-driver` release that Yarn 1 can install
-- [ ] Use native query parameters instead of `sqlstring.format`
-- [ ] Implement deterministic connection release
-- [x] Implement driver shutdown through `release()` (with compatibility guard for SDK 0.25.4)
+- [x] Upgrade to `databend-driver@0.34.2` and verify Yarn 1 installation
+- [x] Use native query parameters instead of `sqlstring.format`
+- [x] Implement deterministic connection release through `Connection.close()`
+- [x] Implement driver shutdown through `release()`
 - [x] Fix and verify Cube refresh-key SQL execution
 - [x] Verify 100 sequential driver queries
 - [x] Verify at least 10 concurrent driver queries
@@ -57,15 +57,12 @@ and customer demo UI work belong in the separate
 
 ## Known Issues
 
-1. `databend-driver@0.34.1` references Windows optional packages that are not
-   available from npm, so Yarn 1 dependency resolution fails.
-2. The temporary fallback, `databend-driver@0.25.4`, does not expose
-   `Connection.close()` or native query parameters.
-3. A Cube refresh-key query previously waited in the query queue until the
-   ten-minute execution timeout. Reusing a single SDK 0.25.4 connection fixed
-   the refresh-key execution, but this lifecycle must be revalidated after the
-   Databend SDK is upgraded.
-4. Pre-aggregations and query cancellation have not been validated.
+1. `databend-driver@0.34.2` resolves all native optional packages with Yarn
+   1.22.19, including both Windows packages that were missing in `0.34.1`.
+2. Query cancellation and pre-aggregations have not been validated.
+3. The driver currently reuses one native connection per driver instance;
+   sequential, concurrent, failed-query recovery, and shutdown behavior must
+   remain covered as the SDK lifecycle evolves.
 
 ## Verification Matrix
 
@@ -76,13 +73,14 @@ and customer demo UI work belong in the separate
 | Basic query | Passed | Customer rows returned with hydrated values |
 | Schema introspection | Passed | Eight TPC-H tables discovered |
 | Cube metadata | Passed | `Orders` measures and dimensions exposed |
-| Unit tests | Passed | Six tests, including connection reuse, retry, failed-query recovery, and idempotent release |
+| Unit tests | Passed | Nine tests, including connection reuse, retry, failed-query recovery, native parameters, and idempotent release |
 | TypeScript package compilation | Passed | `cubejs-databend-driver` |
 | Package ESLint | Passed | Driver source and tests |
 | Refresh key | Passed | Databend `TO_UNIX_TIMESTAMP(NOW())`; 31 ms in live verification |
 | Sequential stress | Passed | 100 driver queries in 1.849 s |
 | Concurrent stress | Passed | 10 driver queries in 53 ms |
-| Graceful shutdown | Partial | `release()` is idempotent; SDK 0.25.4 has no explicit close API |
+| Graceful shutdown | Passed | SDK 0.34.2 `Connection.close()`; `release()` is idempotent |
+| SDK 0.34.2 integration | Passed | Native parameters, dialect functions, failure recovery, 100 sequential and 10 concurrent queries |
 | Databend Cloud | Pending | |
 
 ## Completion Gate
